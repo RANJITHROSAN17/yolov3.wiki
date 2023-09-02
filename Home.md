@@ -1,14 +1,6 @@
 YOLOv3 Model Training Guide!
 This GitHub Wiki provides detailed instructions on training the YOLOv3 object detection model using the Darknet framework in a Google Colab environment. Below is a step-by-step guide that explains the purpose of each code block provided in the instructions.
 
-YOLOv3 Model Training Guide
-This GitHub Wiki provides detailed instructions on training the YOLOv3 object detection model using the Darknet framework in a Google Colab environment. Below is a step-by-step guide that explains the purpose of each code block provided in the instructions.
-
-Table of Contents
-
-YOLOv3 Model Training Guide
-This GitHub Wiki provides detailed instructions on training the YOLOv3 object detection model using the Darknet framework in a Google Colab environment. Below is a step-by-step guide that explains the purpose of each code block provided in the instructions.
-
 Table of Contents
 Check GPU
 Mount Google Drive
