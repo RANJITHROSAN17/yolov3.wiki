@@ -44,6 +44,7 @@ This code mounts your Google Drive to your Colab environment. You'll be able to 
 !sed -i 's/CUDNN=0/CUDNN=1/' Makefile
 
 !make
+
 These commands clone the Darknet repository, modify the Makefile to enable GPU and CUDNN support, and then compile the Darknet framework. Darknet is a popular framework for YOLOv3 training.
 
 4. Configure yolov3.cfg File
@@ -59,12 +60,14 @@ These commands clone the Darknet repository, modify the Makefile to enable GPU a
 !sed -i '603 s@filters=255@filters=21@' cfg/yolov3_training.cfg
 !sed -i '689 s@filters=255@filters=21@' cfg/yolov3_training.cfg
 !sed -i '776 s@filters=255@filters=21@' cfg/yolov3_training.cfg
+
 These commands make a copy of the yolov3.cfg file, modify it to suit your specific training requirements (e.g., batch size, number of classes, and filters), and save it as yolov3_training.cfg.
 
 5. Create .names and .data Files
 
 !echo -e 'job\nbeam_number' > data/obj.names
 !echo -e 'classes= 2\ntrain  = data/train.txt\nvalid  = data/test.txt\nnames = data/obj.names\nbackup = /content/weight' > data/obj.data
+
 These commands create the .names and .data files required for YOLOv3 training. The .names file lists the class names, and the .data file contains configuration information such as the number of classes and paths to training and validation data.
 
 6. Save Configuration Files to Google Drive
@@ -74,12 +77,14 @@ These commands create the .names and .data files required for YOLOv3 training. T
 
 !cp cfg/yolov3_training.cfg /content/gdrive/MyDrive/Yolo_v3/yolov3_testing.cfg
 !cp data/obj.names /content/gdrive/MyDrive/Yolo_v3/classes.txt
+
 These commands create directories in your Google Drive and save the modified configuration files (yolov3_training.cfg and obj.names) to your Google Drive for safekeeping.
 
 7. Create a Folder and Unzip Image Dataset
 
 !mkdir data/obj
 !unzip /content/gdrive/MyDrive/ocr_ds.zip -d data/obj
+
 These commands create a directory named obj in the data folder and unzip your image dataset into it. The dataset should contain your labeled images for training.
 
 8. Create train.txt File
@@ -88,18 +93,22 @@ import glob
 images_list = glob.glob("data/obj/ocr_ds/*.jpg")
 with open("data/train.txt", "w") as f:
     f.write("\n".join(images_list))
+
 This Python code generates a train.txt file that lists the file paths of the training images. It scans the images in the data/obj/ocr_ds directory and writes their paths to the train.txt file.
 
 9. Download Pre-trained Weights
 
 !wget https://pjreddie.com/media/files/darknet53.conv.74
+
 This command downloads pre-trained weights for the Darknet53 model, which will be used as the initial weights for your YOLOv3 model. Pre-trained weights can significantly speed up the training process.
 
 10. Start Training
 
 !./darknet detector train data/obj.data cfg/yolov3_training.cfg darknet53.conv.74 -dont_show
+
 # Uncomment below and comment above to re-start your training from last saved weights
 #!./darknet detector train data/obj.data cfg/yolov3_training.cfg /mydrive/yolov3/yolov3_training_last.weights -dont_show
+
 These commands start the YOLOv3 model training process using the configuration and data files you've prepared. The -dont_show flag prevents displaying the training progress on the Colab notebook, which is useful for headless training.
 
 You can also uncomment the second line if you want to continue training from previously saved weights.
